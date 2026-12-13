@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Little Pony: Welcome to Equestria! | Afifah Naila Hidayat (X.4)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --twilight-purple: #c8a2ff;
+      --twilight-deep: #6b3fa0;
+      --rainbow-blue: #9be2ff;
+      --rainbow-deep: #0077b6;
+      --pinkie-pink: #ffb3d9;
+      --pinkie-deep: #c9186a;
+      --flutter-yellow: #fff3a1;
+      --flutter-deep: #9c7c00;
+      --apple-peach: #ffcca3;
+      --apple-deep: #b84a00;
+      --rarity-lavender: #e5d4ff;
+      --mint-green: #b8f7d4;
+      --mint-deep: #157a4c;
+      --cream-bg: #fffdf9;
+      --card-white: rgba(255, 255, 255, 0.95);
+      --text-dark: #3b2d4d;
+      --text-muted: #66567a;
+      --rainbow-gradient: linear-gradient(90deg, #ff9aa2, #ffb7b2, #ffdac1, #e2f0cb, #b5ead7, #c7ceea);
+      --shadow-soft: 0 12px 30px rgba(107, 63, 160, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      color: var(--text-dark);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 182, 224, 0.45) 0%, transparent 32%),
+        radial-gradient(circle at 88% 25%, rgba(162, 226, 255, 0.5) 0%, transparent 35%),
+        radial-gradient(circle at 20% 75%, rgba(216, 180, 254, 0.45) 0%, transparent 38%),
+        linear-gradient(180deg, #dff3ff 0%, #fde7f5 35%, #f1e4ff 70%, #fff8d6 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.3px;
+    }
+
+    .magic-sky {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floating-item {
+      position: absolute;
+      animation: floatMagic 8s ease-in-out infinite;
+      opacity: 0.78;
+      user-select: none;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .floating-item:hover {
+      transform: scale(1.45) rotate(18deg) !important;
+    }
+
+    @keyframes floatMagic {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      50% { transform: translateY(-22px) rotate(10deg) scale(1.08); }
+    }
+
+    #welcome-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #fff0f9 0%, #d8c2ff 100%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #welcome-overlay.hidden { opacity: 0; visibility: hidden; }
+
+    .loader-horn {
+      font-size: 4.5rem;
+      animation: bounceSparkle 1.4s infinite;
+    }
+
+    @keyframes bounceSparkle {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-15px) scale(1.12); }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 5px solid transparent;
+      border-image: var(--rainbow-gradient) 1;
+      box-shadow: 0 6px 22px rgba(107, 63, 160, 0.12);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .logo-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--twilight-deep);
+      background: linear-gradient(135deg, #f3e5ff, #ffe0f0);
+      padding: 8px 18px;
+      border-radius: 50px;
+      border: 2.5px solid #d9b3ff;
+      box-shadow: 0 3px 10px rgba(200, 162, 255, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      padding: 8px 16px;
+      border-radius: 30px;
+      background: #ffffff;
+      border: 2px solid #e6d6ff;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 8px rgba(107, 63, 160, 0.06);
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      background: linear-gradient(135deg, var(--pinkie-pink), var(--twilight-purple));
+      color: #ffffff;
+      border-color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(201, 24, 106, 0.28);
+    }
+
+    .friendship-meter {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff8e7;
+      border: 2.5px solid #ffd166;
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #8a5a00;
+    }
+
+    .meter-track {
+      width: 90px;
+      height: 10px;
+      background: #ffe8b3;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, #ff7eb3, #ff758c, #ffd166, #6ee7b7, #60a5fa, #c084fc);
+      transition: width 0.4s ease;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 30px 20px 90px;
+    }
+
+    .rainbow-divider {
+      height: 14px;
+      border-radius: 20px;
+      background: var(--rainbow-gradient);
+      margin: 52px 0;
+      position: relative;
+      box-shadow: 0 4px 14px rgba(107, 63, 160, 0.1);
+      border: 2px solid #ffffff;
+    }
+
+    .rainbow-divider::before, .rainbow-divider::after {
+      content: "☁️";
+      position: absolute;
+      top: -15px;
+      font-size: 1.9rem;
+    }
+    .rainbow-divider::before { left: -6px; }
+    .rainbow-divider::after { right: -6px; }
+
+    .hero-section {
+      background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(246, 232, 255, 0.96));
+      border: 4px solid #ffffff;
+      border-radius: 36px;
+      padding: 45px 35px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 30px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--pinkie-pink), var(--rainbow-blue));
+      color: #3b2d4d;
+      font-weight: 700;
+      padding: 6px 18px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+      border: 2px solid #fff;
+    }
+
+    .hero-title {
+      font-size: 2.5rem;
+      line-height: 1.2;
+      color: var(--twilight-deep);
+      margin-bottom: 12px;
+      text-shadow: 2px 2px 0px #ffffff;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--pinkie-deep);
+      margin-bottom: 22px;
+    }
+
+    .group-info-card {
+      background: linear-gradient(135deg, #ffffff, #fcf5ff);
+      border: 2.5px dashed #c8a2ff;
+      border-radius: 22px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .group-info-card p { font-size: 1rem; font-weight: 600; }
+    .group-info-card span { color: var(--twilight-deep); font-weight: 700; }
+
+    .btn-magic {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #ff7eb3 0%, #9b5de5 100%);
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      padding: 14px 30px;
+      border-radius: 50px;
+      border: 3px solid #ffffff;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(155, 93, 229, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-magic:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 12px 26px rgba(255, 126, 179, 0.45);
+    }
+
+    .hero-art-box {
+      background: linear-gradient(180deg, #cbeeff 0%, #ffe6f5 100%);
+      border-radius: 30px;
+      border: 4px solid #ffffff;
+      padding: 20px;
+      text-align: center;
+      box-shadow: inset 0 0 25px rgba(255,255,255,0.85);
+    }
+
+    .hero-art-box svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      border-radius: 20px;
+    }
+
+    .mane-six-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .pony-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1.5px solid #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .equestria-section {
+      border-radius: 36px;
+      padding: 38px 30px;
+      border: 4px solid #ffffff;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+
+    #unit1 { background: linear-gradient(135deg, rgba(242, 230, 255, 0.96), rgba(224, 245, 255, 0.96)); }
+    #unit2 { background: linear-gradient(135deg, rgba(255, 242, 226, 0.96), rgba(255, 251, 214, 0.96)); }
+    #grammar { background: linear-gradient(135deg, rgba(235, 255, 245, 0.96), rgba(235, 244, 255, 0.96)); }
+    #vocabulary { background: linear-gradient(135deg, rgba(255, 232, 245, 0.96), rgba(243, 232, 255, 0.96)); }
+    #quiz { background: linear-gradient(135deg, rgba(255, 249, 219, 0.97), rgba(255, 230, 247, 0.97)); }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 3px dashed rgba(107, 63, 160, 0.22);
+    }
+
+    .location-tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 6px;
+      background: #ffffff;
+      color: var(--twilight-deep);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .section-title { font-size: 2.1rem; color: var(--twilight-deep); }
+
+    .character-dialogue {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 16px 22px;
+      border: 3px solid var(--twilight-purple);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 26px;
+      box-shadow: 0 6px 15px rgba(107, 63, 160, 0.08);
+    }
+
+    .character-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 3px solid #ffd166;
+      background: #f8f0ff;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 10px;
+    }
+
+    .pastel-card {
+      background: var(--card-white);
+      border-radius: 24px;
+      padding: 22px;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+      transition: transform 0.25s ease;
+    }
+
+    .pastel-card:hover { transform: translateY(-4px); }
+    .pastel-card h3 { font-size: 1.25rem; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+
+    .cute-list { list-style: none; display: grid; gap: 8px; }
+    .cute-list li { padding-left: 24px; position: relative; font-weight: 600; }
+    .cute-list li::before { content: "✨"; position: absolute; left: 0; top: 0; }
+
+    .grammar-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+
+    .tab-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 30px;
+      border: 2.5px solid #ffffff;
+      background: #ffffff;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: linear-gradient(135deg, #72efdd, #64dfdf);
+      color: #0b4f4a;
+      transform: translateY(-2px);
+    }
+
+    .grammar-panel { display: none; animation: fadeIn 0.4s ease; }
+    .grammar-panel.active { display: grid; gap: 22px; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grammar-card {
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 26px;
+      border-left: 8px solid var(--twilight-purple);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.06);
+    }
+
+    .grammar-card.u2-theme { border-left-color: var(--apple-peach); }
+
+    .formula-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .formula-pill { padding: 12px 16px; border-radius: 16px; font-weight: 700; font-size: 0.95rem; }
+    .f-plus { background: #e3fcef; color: #135e3d; border: 1.5px solid #9be7c4; }
+    .f-minus { background: #ffe5ec; color: #8f1d3f; border: 1.5px solid #ffb3c6; }
+    .f-quest { background: #e0f2fe; color: #0c4a6e; border: 1.5px solid #93c5fd; }
+
+    .markers-tag {
+      background: #fff8d6;
+      border: 1.5px dashed #f4c430;
+      padding: 10px 16px;
+      border-radius: 14px;
+      margin: 12px 0;
+      font-weight: 600;
+      color: #705400;
+    }
+
+    .reveal-btn {
+      background: linear-gradient(135deg, #c8a2ff, #9be2ff);
+      border: none;
+      padding: 9px 18px;
+      border-radius: 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      color: #3b2d4d;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: transform 0.2s;
+    }
+
+    .reveal-btn:hover { transform: scale(1.04); }
+
+    .extra-examples {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 18px;
+      background: #f9f5ff;
+      border-radius: 16px;
+      border: 1.5px solid #e2ccff;
+    }
+
+    .extra-examples.show { display: block; }
+
+    .vocab-filter { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .flip-card {
+      background-color: transparent;
+      height: 255px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 24px;
+      padding: 18px;
+      border: 3px solid #ffffff;
+      box-shadow: 0 8px 20px rgba(107, 63, 160, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flip-front { background: linear-gradient(145deg, #ffffff 0%, #f5e6ff 100%); }
+    .flip-card.u2-card .flip-front { background: linear-gradient(145deg, #ffffff 0%, #fff0db 100%); }
+
+    .flip-back {
+      background: linear-gradient(145deg, #ffdeef 0%, #e2f3ff 100%);
+      transform: rotateY(180deg);
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .card-pony-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 15px;
+      background: rgba(255,255,255,0.9);
+      color: var(--twilight-deep);
+      margin-bottom: 8px;
+    }
+
+    .vocab-word { font-family: 'Fredoka', sans-serif; font-size: 1.35rem; color: var(--twilight-deep); margin: 6px 0; }
+
+    .speak-btn {
+      background: #ffffff;
+      border: 2px solid var(--pinkie-pink);
+      border-radius: 50px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--pinkie-deep);
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s;
+    }
+
+    .speak-btn:hover { background: var(--pinkie-pink); color: #ffffff; }
+
+    .quiz-progress-wrap {
+      background: #ffffff;
+      padding: 16px 22px;
+      border-radius: 22px;
+      margin-bottom: 24px;
+      border: 2.5px solid #ffd166;
+    }
+
+    .quiz-bar-bg { height: 16px; background: #f3e8ff; border-radius: 20px; overflow: hidden; margin-top: 8px; }
+    .quiz-bar-fill { height: 100%; width: 0%; background: var(--rainbow-gradient); transition: width 0.4s ease; }
+
+    .quiz-item {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 22px;
+      margin-bottom: 18px;
+      border: 2.5px solid #ead6ff;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.04);
+    }
+
+    .quiz-q-title { font-family: 'Fredoka', sans-serif; font-size: 1.12rem; margin-bottom: 14px; color: var(--text-dark); }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 2px solid #e2d1f9;
+      background: #fcfaff;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn:hover:not(:disabled) { background: #f0e1ff; border-color: var(--twilight-purple); }
+    .option-btn.correct { background: #d1fae5; border-color: #10b981; color: #065f46; }
+    .option-btn.wrong { background: #ffe4e6; border-color: #f43f5e; color: #881337; }
+
+    .quiz-feedback { margin-top: 12px; padding: 12px 16px; border-radius: 14px; font-size: 0.92rem; font-weight: 600; display: none; }
+    .quiz-feedback.show { display: block; }
+
+    .quiz-result-box {
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, #fff0f9, #e6f4ff);
+      border: 4px solid #ffd166;
+      border-radius: 30px;
+      padding: 32px;
+      margin-top: 24px;
+      animation: bounceSparkle 0.8s ease;
+    }
+
+    .quiz-result-box.show { display: block; }
+
+    .presentation-controls { position: fixed; bottom: 20px; left: 20px; z-index: 999; display: flex; gap: 10px; }
+
+    .step-btn, .top-btn {
+      background: #ffffff;
+      border: 3px solid var(--twilight-purple);
+      color: var(--twilight-deep);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(107, 63, 160, 0.2);
+      transition: all 0.2s ease;
+    }
+
+    .step-btn:hover, .top-btn:hover { background: var(--twilight-purple); color: #ffffff; transform: translateY(-3px); }
+
+    .top-btn { position: fixed; bottom: 20px; right: 20px; z-index: 999; border-color: var(--pinkie-pink); color: var(--pinkie-deep); }
+
+    #magic-toast {
+      position: fixed;
+      top: 85px;
+      right: 20px;
+      background: #ffffff;
+      border: 3px solid #ffd166;
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-weight: 700;
+      color: var(--twilight-deep);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+      z-index: 1100;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+
+    #magic-toast.show { opacity: 1; transform: translateY(0); }
+
+    footer { text-align: center; padding: 28px 20px 85px; font-weight: 700; color: var(--twilight-deep); }
+
+    @media (max-width: 850px) {
+      .hero-section { grid-template-columns: 1fr; text-align: center; }
+      .hero-title { font-size: 2rem; }
+      .nav-container { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="welcome-overlay">
+    <div class="loader-horn">🦄✨🌈</div>
+    <h1 style="color: var(--twilight-deep); font-size: 2.2rem; margin: 12px 0;">Welcome to Equestria!</h1>
+    <p style="font-weight: 700; color: var(--pinkie-deep); max-width: 460px; margin-bottom: 22px;">
+      Preparing Twilight's Library, Cloudsdale Skies, and Sweet Apple Acres for Afifah Naila Hidayat's English Presentation...
+    </p>
+    <button class="btn-magic" onclick="enterEquestria()">Enter Ponyville ✨</button>
+  </div>
+
+  <div class="magic-sky" id="magic-sky"></div>
+  <div id="magic-toast">✨ +10% Friendship Magic!</div>
+
+  <header>
+    <div class="nav-container">
+      <div class="logo-badge">
+        <span>🦄</span>
+        <span>Equestria English</span>
+      </div>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="active">🏰 Home</a></li>
+        <li><a href="#unit1">🌈 Unit 1</a></li>
+        <li><a href="#unit2">🍎 Unit 2</a></li>
+        <li><a href="#grammar">📚 Grammar</a></li>
+        <li><a href="#vocabulary">💎 Vocabulary</a></li>
+        <li><a href="#quiz">⭐ Practice Quiz</a></li>
+      </ul>
+
+      <div class="friendship-meter" title="Explore sections, flip cards, and answer quizzes to fill the Elements of Harmony!">
+        <span>💖 Friendship:</span>
+        <div class="meter-track">
+          <div class="meter-fill" id="friendship-fill"></div>
+        </div>
+        <span id="friendship-text">20%</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero-section">
+      <div>
+        <div class="hero-badge">🌈 Ponyville Royal Academy • Interactive Presentation</div>
+        <h1 class="hero-title">My Little Pony: Big Decisions &amp; A Hard Life in Equestria</h1>
+        <p class="hero-subtitle">✨ "Welcome to Equestria! Let's Explore the Magical World of English!" ✨</p>
+
+        <div class="group-info-card">
+          <p>📘 <span>Subject:</span> Bahasa Inggris Wajib</p>
+          <p>🏫 <span>Class:</span> X.4</p>
+          <p>🦄 <span>Student / Group Members:</span> Afifah Naila Hidayat</p>
+          <p>📖 <span>Syllabus Coverage:</span> Unit 1 (Big decisions) &amp; Unit 2 (A hard life)</p>
+        </div>
+
+        <a href="#unit1" class="btn-magic" onclick="boostFriendship(10, '✨ Off to Unit 1 with Rainbow Dash & Twilight!')">
+          <span>Start Learning!</span>
+          <span>🚀🌈</span>
+        </a>
+      </div>
+
+      <div class="hero-art-box">
+        <svg viewBox="0 0 360 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Magical Equestria Unicorn and Rainbow Illustration">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#bae6fd"/>
+              <stop offset="100%" stop-color="#fae8ff"/>
+            </linearGradient>
+            <linearGradient id="maneGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#6b3fa0"/>
+              <stop offset="50%" stop-color="#ec4899"/>
+              <stop offset="100%" stop-color="#38bdf8"/>
+            </linearGradient>
+          </defs>
+          <rect width="360" height="270" rx="22" fill="url(#skyGrad)"/>
+          <path d="M 30 220 A 150 150 0 0 1 330 220" fill="none" stroke="#ff9aa2" stroke-width="12"/>
+          <path d="M 42 220 A 138 138 0 0 1 318 220" fill="none" stroke="#ffdac1" stroke-width="12"/>
+          <path d="M 54 220 A 126 126 0 0 1 306 220" fill="none" stroke="#e2f0cb" stroke-width="12"/>
+          <path d="M 66 220 A 114 114 0 0 1 294 220" fill="none" stroke="#b5ead7" stroke-width="12"/>
+          <path d="M 78 220 A 102 102 0 0 1 282 220" fill="none" stroke="#c7ceea" stroke-width="12"/>
+          <g fill="#ffffff">
+            <circle cx="55" cy="215" r="22"/><circle cx="80" cy="210" r="26"/><circle cx="105" cy="218" r="20"/>
+            <circle cx="255" cy="218" r="20"/><circle cx="280" cy="210" r="26"/><circle cx="305" cy="215" r="22"/>
+          </g>
+          <ellipse cx="180" cy="185" rx="44" ry="30" fill="#e9d5ff" stroke="#9333ea" stroke-width="3"/>
+          <path d="M 155 170 C 125 145, 130 185, 165 182 Z" fill="#f3e8ff" stroke="#9333ea" stroke-width="2.5"/>
+          <circle cx="205" cy="135" r="34" fill="#e9d5ff" stroke="#9333ea" stroke-width="3"/>
+          <path d="M 185 108 L 178 85 L 200 102 Z" fill="#e9d5ff" stroke="#9333ea" stroke-width="2.5"/>
+          <polygon points="212,102 226,64 226,105" fill="#fef08a" stroke="#eab308" stroke-width="2.5"/>
+          <path d="M 172 120 C 145 125, 145 165, 170 175 C 165 150, 175 135, 195 112 Z" fill="url(#maneGrad)"/>
+          <path d="M 192 103 C 215 95, 232 110, 235 126 C 218 115, 202 115, 188 122 Z" fill="url(#maneGrad)"/>
+          <ellipse cx="215" cy="134" rx="8" ry="11" fill="#4c1d95"/>
+          <circle cx="218" cy="130" r="3.5" fill="#ffffff"/>
+          <circle cx="213" cy="138" r="1.8" fill="#ffffff"/>
+          <ellipse cx="224" cy="146" rx="5" ry="3" fill="#f472b6" opacity="0.6"/>
+          <path d="M 225 148 Q 231 153 235 147" fill="none" stroke="#6b21a8" stroke-width="2.2" stroke-linecap="round"/>
+          <polygon points="168,176 171,183 179,183 173,188 175,195 168,191 161,195 163,188 157,183 165,183" fill="#ec4899"/>
+          <text x="115" y="75" font-size="22">✨</text>
+          <text x="245" y="75" font-size="22">⭐</text>
+          <text x="180" y="45" font-size="20">💖</text>
+        </svg>
+        <div class="mane-six-pills">
+          <span class="pony-pill" style="background:#e9d5ff; color:#581c87;">✨ Twilight Sparkle</span>
+          <span class="pony-pill" style="background:#bae6fd; color:#075985;">⚡ Rainbow Dash</span>
+          <span class="pony-pill" style="background:#fbcfe8; color:#9d174d;">🎈 Pinkie Pie</span>
+          <span class="pony-pill" style="background:#fef08a; color:#854d0e;">🦋 Fluttershy</span>
+          <span class="pony-pill" style="background:#f3e8ff; color:#6b21a8;">💎 Rarity</span>
+          <span class="pony-pill" style="background:#fed7aa; color:#9a3412;">🍎 Applejack</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="rainbow-divider"></div>
+
+    <section id="unit1" class="equestria-section">
+      <div class="section-header">
+        <div>
+          <span class="location-tag">🏰 Location: Castle of Friendship &amp; Cloudsdale</span>
+          <h2 class="section-title">Unit 1: Big decisions (Page 12)</h2>
+        </div>
+        <div style="font-size: 2.2rem;">🦄⚡🌈</div>
+      </div>
+
+      <div class="character-dialogue">
+        <div class="character-avatar">⚡</div>
+        <div>
+          <strong style="color: var(--rainbow-deep);">Rainbow Dash &amp; Twilight Sparkle say:</strong>
+          <p>"Making big decisions about the future takes courage—just like aiming to join the Wonderbolts! Let's master talking about future plans, complaining politely, and sharing worries!"</p>
+        </div>
+      </div>
+
+      <div class="overview-grid">
+        <div class="pastel-card" style="border-top: 6px solid var(--twilight-purple);">
+          <h3>📖 Unit Theme &amp; Overview</h3>
+          <p><strong>Big decisions</strong> explores life-changing choices, personal goals, future ambitions, and how people react when plans face obstacles or stress.</p>
+          <p style="margin-top: 8px; font-size: 0.92rem; color: var(--text-muted);">
+            <strong>Life Competency Link:</strong> Managing stress when facing major life transitions.
+          </p>
+        </div>
+
+        <div class="pastel-card" style="border-top: 6px solid var(--rainbow-blue);">
+          <h3>🗣️ Functions &amp; Speaking Focus</h3>
+          <ul class="cute-list">
+            <li>Talking about the future</li>
+            <li>Complaining</li>
+            <li>Developing Speaking: Talking about worrying</li>
+            <li>Role play: Complaining to a relative</li>
+          </ul>
+        </div>
+
+        <div class="pastel-card" style="border-top: 6px solid var(--pinkie-pink);">
+          <h3>🎯 Unit 1 Core Targets</h3>
+          <ul class="cute-list">
+            <li><strong>Grammar:</strong> Present tenses (review) &amp; Future tenses (review)</li>
+            <li><strong>Vocabulary:</strong> Making changes, Life plans, &amp; WordWise: Phrases with <em>up</em></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="rainbow-divider"></div>
+
+    <section id="unit2" class="equestria-section">
+      <div class="section-header">
+        <div>
+          <span class="location-tag">🍎 Location: Sweet Apple Acres &amp; Fluttershy's Cottage</span>
+          <h2 class="section-title" style="color: var(--apple-deep);">Unit 2: A hard life (Page 20)</h2>
+        </div>
+        <div style="font-size: 2.2rem;">🍎🦋🌻</div>
+      </div>
+
+      <div class="character-dialogue" style="border-color: var(--apple-peach);">
+        <div class="character-avatar" style="background: #fff3e0;">🍎</div>
+        <div>
+          <strong style="color: var(--apple-deep);">Applejack &amp; Fluttershy say:</strong>
+          <p>"Working the apple orchards in the old days wasn't easy, sugarcube! In Unit 2, we travel back in time to tell vivid stories about the past using narrative tenses, <em>would</em>, and <em>used to</em>."</p>
+        </div>
+      </div>
+
+      <div class="overview-grid">
+        <div class="pastel-card" style="border-top: 6px solid var(--apple-peach);">
+          <h3>🌾 Unit Theme &amp; Overview</h3>
+          <p><strong>A hard life</strong> focuses on historical hardships, challenging living conditions across different eras, and personal stories of resilience from the past.</p>
+          <p style="margin-top: 8px; font-size: 0.92rem; color: var(--text-muted);">
+            <strong>Reading &amp; Storytelling Focus:</strong> Understanding past events and contrasting past habits with today.
+          </p>
+        </div>
+
+        <div class="pastel-card" style="border-top: 6px solid var(--flutter-yellow);">
+          <h3>🗣️ Functions &amp; Speaking Focus</h3>
+          <ul class="cute-list">
+            <li>Talking about the past</li>
+            <li>Describing historical periods and daily struggles</li>
+            <li>Sharing anecdotes and past routines</li>
+          </ul>
+        </div>
+
+        <div class="pastel-card" style="border-top: 6px solid var(--mint-green);">
+          <h3>🎯 Unit 2 Core Targets</h3>
+          <ul class="cute-list">
+            <li><strong>Grammar:</strong> Narrative tenses (review), <em>would</em> and <em>used to</em></li>
+            <li><strong>Vocabulary:</strong> Descriptive verbs &amp; Time periods</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="rainbow-divider"></div>
+
+    <section id="grammar" class="equestria-section">
+      <div class="section-header">
+        <div>
+          <span class="location-tag">📚 Location: Canterlot Royal Archives</span>
+          <h2 class="section-title" style="color: var(--mint-deep);">Magical Grammar Spellbook</h2>
+        </div>
+        <div style="font-size: 2.2rem;">📜🦄✨</div>
+      </div>
+
+      <div class="character-dialogue" style="border-color: var(--mint-green);">
+        <div class="character-avatar" style="background: #e6fffa;">🦄</div>
+        <div>
+          <strong style="color: var(--mint-deep);">Princess Twilight Sparkle says:</strong>
+          <p>"Select a Unit tab below to study the exact grammar rules from our syllabus! Click the sparkle buttons inside each card to reveal extra Ponyville examples."</p>
+        </div>
+      </div>
+
+      <div class="grammar-tabs">
+        <button class="tab-btn active" onclick="switchGrammarTab('u1-grammar', this)">🌈 Unit 1: Present &amp; Future Tenses (Review)</button>
+        <button class="tab-btn" onclick="switchGrammarTab('u2-grammar', this)">🍎 Unit 2: Narrative Tenses, Would &amp; Used To</button>
+      </div>
+
+      <div id="u1-grammar" class="grammar-panel active">
+        <div class="grammar-card">
+          <h3>1. Present Tenses (Review): Present Simple &amp; Present Continuous</h3>
+          <p>Used to talk about current habits, permanent facts, ongoing actions right now, and fixed timetables or definite future arrangements.</p>
+          <div class="formula-box">
+            <div class="formula-pill f-plus">(+) S + V1(s/es) / S + am/is/are + V-ing</div>
+            <div class="formula-pill f-minus">(-) S + do/does not + V1 / S + am/is/are not + V-ing</div>
+            <div class="formula-pill f-quest">(?) Do/Does + S + V1? / Am/Is/Are + S + V-ing?</div>
+          </div>
+          <div class="markers-tag">
+            ⏰ <strong>Time Markers &amp; Rules:</strong> <em>always, usually, every day, at the moment, right now, this weekend, at 8 PM (timetables)</em>. Use Present Simple for schedules and Present Continuous for fixed personal arrangements.
+          </div>
+          <ul class="cute-list">
+            <li>Twilight <strong>studies</strong> magic spells in the library every afternoon.</li>
+            <li>The Friendship Express train <strong>leaves</strong> Ponyville Station at 9:00 AM tomorrow.</li>
+            <li>Pinkie Pie <strong>is baking</strong> fifty cupcakes for tonight's welcome party right now.</li>
+          </ul>
+          <button class="reveal-btn" onclick="toggleExtra(this)">✨ Reveal More Rules &amp; Examples</button>
+          <div class="extra-examples">
+            <p><strong>Stative Verbs Rule:</strong> Verbs of thought/feeling (<em>know, want, believe, need</em>) are rarely used in continuous forms. Example: <em>"Fluttershy <strong>wants</strong> to adopt another bunny."</em></p>
+          </div>
+        </div>
+
+        <div class="grammar-card" style="border-left-color: var(--rainbow-blue);">
+          <h3>2. Future Tenses (Review): Will, Be Going To, &amp; Future Continuous</h3>
+          <p>Used to express spontaneous decisions, predictions, prior plans/intentions, and actions in progress at a specific future time.</p>
+          <div class="formula-box">
+            <div class="formula-pill f-plus">(+) S + will + V1 / S + am/is/are going to + V1</div>
+            <div class="formula-pill f-minus">(-) S + won't + V1 / S + am/is/are not going to + V1</div>
+            <div class="formula-pill f-quest">(?) Will + S + V1? / Am/Is/Are + S + going to + V1?</div>
+          </div>
+          <div class="markers-tag">
+            ⏰ <strong>Time Markers &amp; Rules:</strong> <em>tomorrow, next year, soon, I think, probably, this time next week</em>. Use <strong>will</strong> for instant decisions/promises; <strong>be going to</strong> for intentions &amp; evidence-based predictions.
+          </div>
+          <ul class="cute-list">
+            <li>Look at those dark storm clouds! It <strong>is going to rain</strong> over Cloudsdale.</li>
+            <li>"Don't worry about the decorations, I <strong>will help</strong> you hang the banners!" said Rarity.</li>
+            <li>Rainbow Dash <strong>is going to train</strong> every morning to make a big career decision.</li>
+          </ul>
+          <button class="reveal-btn" onclick="toggleExtra(this)">✨ Reveal Future Continuous Pattern</button>
+          <div class="extra-examples">
+            <p><strong>Future Continuous:</strong> <code>S + will be + V-ing</code> — Used for actions in progress at a future moment. Example: <em>"This time tomorrow, we <strong>will be flying</strong> to Canterlot."</em></p>
+          </div>
+        </div>
+      </div>
+
+      <div id="u2-grammar" class="grammar-panel">
+        <div class="grammar-card u2-theme">
+          <h3>1. Narrative Tenses (Review): Past Simple, Past Continuous &amp; Past Perfect</h3>
+          <p>Used together to tell stories about the past: Past Simple for main completed actions, Past Continuous for background scenes, and Past Perfect for an action that happened before another past action.</p>
+          <div class="formula-box">
+            <div class="formula-pill f-plus">(+) S + V2 / S + was/were + V-ing / S + had + V3</div>
+            <div class="formula-pill f-minus">(-) S + didn't + V1 / wasn't/weren't + V-ing / hadn't + V3</div>
+            <div class="formula-pill f-quest">(?) Did + S + V1? / Was/Were + S + V-ing? / Had + S + V3?</div>
+          </div>
+          <div class="markers-tag">
+            ⏰ <strong>Time Markers &amp; Rules:</strong> <em>yesterday, in the 19th century, while, when, before, after, by the time</em>. Use <strong>when</strong> + Past Simple to interrupt a Past Continuous action.
+          </div>
+          <ul class="cute-list">
+            <li>The sun <strong>was shining</strong> while Applejack <strong>was harvesting</strong> apples in the orchard.</li>
+            <li>When Granny Smith arrived at the farm, the pioneers <strong>had already built</strong> the barn.</li>
+            <li>Life was tough, so the early settlers <strong>worked</strong> from sunrise until sunset.</li>
+          </ul>
+          <button class="reveal-btn" onclick="toggleExtra(this)">✨ Reveal Storytelling Tip</button>
+          <div class="extra-examples">
+            <p><strong>Sequence Tip:</strong> Past Perfect (<em>had + V3</em>) acts like a "past before the past" flashback so your listener knows which event occurred first!</p>
+          </div>
+        </div>
+
+        <div class="grammar-card u2-theme" style="border-left-color: var(--flutter-yellow);">
+          <h3>2. Past Habits &amp; States: <em>used to</em> and <em>would</em></h3>
+          <p>Used to describe repeated past actions or past states that are no longer true today.</p>
+          <div class="formula-box">
+            <div class="formula-pill f-plus">(+) S + used to + V1 / S + would + V1</div>
+            <div class="formula-pill f-minus">(-) S + didn't use to + V1 / S + wouldn't + V1</div>
+            <div class="formula-pill f-quest">(?) Did + S + use to + V1? / Would + S + V1?</div>
+          </div>
+          <div class="markers-tag">
+            ⏰ <strong>Key Grammar Rule:</strong> Both <em>used to</em> and <em>would</em> work for repeated past actions, but <strong>ONLY <em>used to</em></strong> can be used for past states (<em>be, have, live, love, know</em>).
+          </div>
+          <ul class="cute-list">
+            <li>Ponies <strong>used to travel</strong> by wooden carriage before the Friendship Express existed.</li>
+            <li>Every winter evening, Granny Smith <strong>would tell</strong> stories by the warm fireplace.</li>
+            <li>Sweet Apple Acres <strong>used to be</strong> a quiet, empty valley many decades ago. (State — cannot use <em>would</em>!)</li>
+          </ul>
+          <button class="reveal-btn" onclick="toggleExtra(this)">✨ Reveal Common Exam Trap</button>
+          <div class="extra-examples">
+            <p><strong>Watch Out!</strong> In negative and question forms with <em>did</em>, drop the 'd': <code>didn't use to</code> (NOT <em>didn't used to</em>).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="rainbow-divider"></div>
+
+    <section id="vocabulary" class="equestria-section">
+      <div class="section-header">
+        <div>
+          <span class="location-tag">💎 Location: Carousel Boutique &amp; Sugarcube Corner</span>
+          <h2 class="section-title" style="color: var(--pinkie-deep);">Collectible Vocabulary Cards</h2>
+        </div>
+        <div style="font-size: 2.2rem;">💎🧁🎀</div>
+      </div>
+
+      <div class="character-dialogue" style="border-color: var(--pinkie-pink);">
+        <div class="character-avatar" style="background: #fff0f7;">💎</div>
+        <div>
+          <strong style="color: var(--pinkie-deep);">Rarity &amp; Pinkie Pie say:</strong>
+          <p>"Click any collectible card to flip it over and discover its Indonesian meaning and example sentence! Tap the 🔊 Listen button to hear the pronunciation."</p>
+        </div>
+      </div>
+
+      <div class="vocab-filter">
+        <button class="tab-btn active" onclick="filterVocab('all', this)">🌈 All Cards (24)</button>
+        <button class="tab-btn" onclick="filterVocab('u1', this)">🦄 Unit 1: Changes, Life Plans &amp; Phrases with UP (12)</button>
+        <button class="tab-btn" onclick="filterVocab('u2', this)">🍎 Unit 2: Descriptive Verbs &amp; Time Periods (12)</button>
+      </div>
+
+      <div class="vocab-grid" id="vocab-grid"></div>
+    </section>
+
+    <div class="rainbow-divider"></div>
+
+    <section id="quiz" class="equestria-section">
+      <div class="section-header">
+        <div>
+          <span class="location-tag">🌳 Location: Tree of Harmony Challenge</span>
+          <h2 class="section-title" style="color: var(--twilight-deep);">Twilight's Friendship Challenge Quiz</h2>
+        </div>
+        <div style="font-size: 2.2rem;">👑✨🏆</div>
+      </div>
+
+      <div class="character-dialogue">
+        <div class="character-avatar">👑</div>
+        <div>
+          <strong style="color: var(--twilight-deep);">Twilight Sparkle's Quest Instructions:</strong>
+          <p>"Answer all 10 magical questions (5 from Unit 1 &amp; 5 from Unit 2) to awaken the Elements of Harmony and earn your Royal Equestria Certificate!"</p>
+        </div>
+      </div>
+
+      <div class="quiz-progress-wrap">
+        <div style="display: flex; justify-content: space-between; font-weight: 700;">
+          <span>🌟 Quest Progress: <span id="quiz-answered-count">0</span> / 10 Answered</span>
+          <span>💖 Current Score: <span id="quiz-score-live">0</span> / 100</span>
+        </div>
+        <div class="quiz-bar-bg">
+          <div class="quiz-bar-fill" id="quiz-bar-fill"></div>
+        </div>
+      </div>
+
+      <div id="quiz-container"></div>
+
+      <div class="quiz-result-box" id="quiz-result-box">
+        <div style="font-size: 3.5rem;">🎉🦄🌈🏆✨</div>
+        <h2 style="color: var(--twilight-deep); margin: 10px 0;" id="result-title">Harmony Restored!</h2>
+        <p style="font-size: 1.2rem; font-weight: 700; margin-bottom: 10px;" id="result-score-text"></p>
+        <p style="margin-bottom: 20px; color: var(--text-muted);" id="result-message"></p>
+        <button class="btn-magic" onclick="resetQuiz()">🔄 Retry Friendship Challenge</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="presentation-controls">
+    <button class="step-btn" onclick="stepSection(-1)">⬅️ Prev</button>
+    <button class="step-btn" onclick="stepSection(1)">Next ➡️</button>
+  </div>
+  <button class="top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆️ Top</button>
+
+  <footer>
+    ✨ Created with Friendship Magic in Ponyville • Afifah Naila Hidayat (Class X.4) • Bahasa Inggris Wajib 🦄🌈
+  </footer>
+
+  <script>
+    function enterEquestria() {
+      document.getElementById('welcome-overlay').classList.add('hidden');
+      boostFriendship(10, '🦄 Welcome to Ponyville, Afifah! +10% Friendship!');
+    }
+
+    function createFloatingSky() {
+      const sky = document.getElementById('magic-sky');
+      const icons = ['✨', '⭐', '☁️', '🌈', '🦋', '💖', '🌸', '💎'];
+      for (let i = 0; i < 22; i++) {
+        const span = document.createElement('span');
+        span.className = 'floating-item';
+        span.textContent = icons[i % icons.length];
+        span.style.left = Math.random() * 96 + '%';
+        span.style.top = Math.random() * 94 + '%';
+        span.style.fontSize = (1 + Math.random() * 1.1) + 'rem';
+        span.style.animationDelay = (Math.random() * 5) + 's';
+        span.style.animationDuration = (6 + Math.random() * 6) + 's';
+        span.onclick = () => boostFriendship(2, '✨ Starlight Sparkle! +2% Friendship!');
+        sky.appendChild(span);
+      }
+    }
+
+    let friendshipLevel = 20;
+    function boostFriendship(amount, message) {
+      friendshipLevel = Math.min(100, friendshipLevel + amount);
+      document.getElementById('friendship-fill').style.width = friendshipLevel + '%';
+      document.getElementById('friendship-text').textContent = friendshipLevel + '%';
+      if (message) showToast(message);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('magic-toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function switchGrammarTab(panelId, btn) {
+      document.querySelectorAll('.grammar-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('#grammar .tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(panelId).classList.add('active');
+      btn.classList.add('active');
+      boostFriendship(5, '📚 Studying Canterlot Scrolls!');
+    }
+
+    function toggleExtra(btn) {
+      const box = btn.nextElementSibling;
+      box.classList.toggle('show');
+      btn.textContent = box.classList.contains('show') ? '🙈 Hide Extra Note' : '✨ Reveal More Rules & Examples';
+    }
+
+    const vocabData = [
+      { unit: 'u1', category: 'Making Changes', pony: '🦄 Twilight', word: 'make a resolution', meaning: 'membuat tekad / resolusi', en: 'I made a resolution to read two English books every month.', id: 'Saya membuat tekad untuk membaca dua buku bahasa Inggris setiap bulan.' },
+      { unit: 'u1', category: 'Making Changes', pony: '⚡ Rainbow Dash', word: 'break a bad habit', meaning: 'menghentikan kebiasaan buruk', en: 'It takes discipline to break a bad habit like staying up late.', id: 'Dibutuhkan disiplin untuk menghentikan kebiasaan buruk seperti begadang.' },
+      { unit: 'u1', category: 'Making Changes', pony: '🦋 Fluttershy', word: 'take up a hobby', meaning: 'memulai hobi baru', en: 'Fluttershy decided to take up gardening this spring.', id: 'Fluttershy memutuskan untuk memulai hobi berkebun musim semi ini.' },
+      { unit: 'u1', category: 'Making Changes', pony: '🍎 Applejack', word: 'struggle with', meaning: 'berjuang / kesulitan menghadapi', en: 'Many students struggle with managing their study schedules.', id: 'Banyak siswa kesulitan mengatur jadwal belajar mereka.' },
+      { unit: 'u1', category: 'Life Plans', pony: '💎 Rarity', word: 'settle down', meaning: 'menetap / hidup mapan', en: 'After traveling across Equestria, she plans to settle down in Canterlot.', id: 'Setelah berkeliling Equestria, dia berencana menetap di Canterlot.' },
+      { unit: 'u1', category: 'Life Plans', pony: '🦄 Twilight', word: 'get a degree', meaning: 'meraih gelar sarjana', en: 'She wants to get a degree in magical literature.', id: 'Dia ingin meraih gelar sarjana dalam sastra sihir.' },
+      { unit: 'u1', category: 'Life Plans', pony: '⚡ Rainbow Dash', word: 'start a career', meaning: 'memulai karier', en: 'He is excited to start a career as a flight instructor.', id: 'Dia bersemangat memulai karier sebagai instruktur terbang.' },
+      { unit: 'u1', category: 'Life Plans', pony: '🎈 Pinkie Pie', word: 'travel the world', meaning: 'berkeliling dunia', en: 'Pinkie Pie dreams of traveling the world to share smiles.', id: 'Pinkie Pie bermimpi berkeliling dunia untuk berbagi senyuman.' },
+      { unit: 'u1', category: 'WordWise: Phrases with UP', pony: '🎈 Pinkie Pie', word: 'cheer up', meaning: 'menghibur / menjadi ceria', en: 'Pinkie threw a party to cheer up her sad friend.', id: 'Pinkie mengadakan pesta untuk menghibur temannya yang sedih.' },
+      { unit: 'u1', category: 'WordWise: Phrases with UP', pony: '🍎 Applejack', word: 'give up', meaning: 'menyerah', en: 'True friends never give up when things get difficult.', id: 'Sahabat sejati tidak pernah menyerah saat keadaan menjadi sulit.' },
+      { unit: 'u1', category: 'WordWise: Phrases with UP', pony: '🦄 Twilight', word: 'look up', meaning: 'mencari informasi (di kamus/internet)', en: 'If you do not know a word, look it up in the dictionary.', id: 'Jika kamu tidak tahu sebuah kata, carilah di dalam kamus.' },
+      { unit: 'u1', category: 'WordWise: Phrases with UP', pony: '💎 Rarity', word: 'end up', meaning: 'berakhir / akhirnya menjadi', en: 'We missed the train and ended up walking home.', id: 'Kami ketinggalan kereta dan akhirnya berjalan kaki pulang.' },
+      { unit: 'u2', category: 'Descriptive Verbs', pony: '🍎 Applejack', word: 'flee (fled)', meaning: 'melarikan diri (dari bahaya)', en: 'Villagers had to flee when the storm hit the valley.', id: 'Penduduk desa harus melarikan diri ketika badai menerjang lembah.' },
+      { unit: 'u2', category: 'Descriptive Verbs', pony: '⚡ Rainbow Dash', word: 'smash', meaning: 'menghancurkan / membanting hingga pecah', en: 'Strong winds smashed the wooden windows of the old barn.', id: 'Angin kencang menghancurkan jendela kayu lumbung tua itu.' },
+      { unit: 'u2', category: 'Descriptive Verbs', pony: '🦋 Fluttershy', word: 'scream', meaning: 'berteriak keras', en: 'She screamed when she saw a giant shadow in the forest.', id: 'Dia berteriak ketika melihat bayangan raksasa di hutan.' },
+      { unit: 'u2', category: 'Descriptive Verbs', pony: '🦄 Twilight', word: 'demolish', meaning: 'merobohkan / meruntuhkan', en: 'Workers had to demolish the unsafe bridge.', id: 'Para pekerja harus merobohkan jembatan yang tidak aman itu.' },
+      { unit: 'u2', category: 'Descriptive Verbs', pony: '💎 Rarity', word: 'grab', meaning: 'meraih / menyambar dengan cepat', en: 'Rarity grabbed her umbrella before running out into the rain.', id: 'Rarity menyambar payungnya sebelum berlari keluar menembus hujan.' },
+      { unit: 'u2', category: 'Descriptive Verbs', pony: '🎈 Pinkie Pie', word: 'dive', meaning: 'menyelam / terjun cepat', en: 'The rescue pony dived into the river to save the foal.', id: 'Kuda poni penyelamat terjun ke sungai untuk menyelamatkan anak kuda.' },
+      { unit: 'u2', category: 'Time Periods', pony: '🦄 Twilight', word: 'decade', meaning: 'dekade (periode 10 tahun)', en: 'Ponyville has grown rapidly over the last decade.', id: 'Ponyville telah berkembang pesat selama satu dekade terakhir.' },
+      { unit: 'u2', category: 'Time Periods', pony: '🦄 Twilight', word: 'century', meaning: 'abad (periode 100 tahun)', en: 'Life in the 19th century was much harder without electricity.', id: 'Kehidupan pada abad ke-19 jauh lebih sulit tanpa listrik.' },
+      { unit: 'u2', category: 'Time Periods', pony: '🍎 Applejack', word: 'generation', meaning: 'generasi', en: 'The apple farm has belonged to our family for generations.', id: 'Perkebunan apel ini telah menjadi milik keluarga kami selama beberapa generasi.' },
+      { unit: 'u2', category: 'Time Periods', pony: '💎 Rarity', word: 'era', meaning: 'era / zaman tertentu', en: 'We are living in a digital era full of new technology.', id: 'Kita hidup di era digital yang penuh dengan teknologi baru.' },
+      { unit: 'u2', category: 'Time Periods', pony: '🦋 Fluttershy', word: 'ancient times', meaning: 'zaman kuno', en: 'In ancient times, unicorns and pegasi lived separately.', id: 'Pada zaman kuno, unicorn dan pegasus hidup terpisah.' },
+      { unit: 'u2', category: 'Time Periods', pony: '⚡ Rainbow Dash', word: 'nowadays', meaning: 'pada masa sekarang / dewasa ini', en: 'Nowadays, communication across cities is super fast.', id: 'Pada masa sekarang, komunikasi antarkota sangat cepat.' }
+    ];
+
+    let flippedCount = 0;
+    function renderVocab(filter = 'all') {
+      const grid = document.getElementById('vocab-grid');
+      grid.innerHTML = '';
+      const filtered = filter === 'all' ? vocabData : vocabData.filter(item => item.unit === filter);
+
+      filtered.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = `flip-card ${item.unit === 'u2' ? 'u2-card' : ''}`;
+        card.onclick = function(e) {
+          if (e.target.classList.contains('speak-btn')) return;
+          this.classList.toggle('flipped');
+          flippedCount++;
+          if (flippedCount % 3 === 0) boostFriendship(5, '💎 Collectible Card Flipped!');
+        };
+
+        card.innerHTML = `
+          <div class="flip-card-inner">
+            <div class="flip-front">
+              <span class="card-pony-badge">${item.pony} • ${item.category}</span>
+              <div class="vocab-word">${item.word}</div>
+              <p style="font-size:0.82rem; color:var(--text-muted);">Tap card to flip ✨</p>
+              <button class="speak-btn" data-word="${item.word}">🔊 Listen</button>
+            </div>
+            <div class="flip-back">
+              <div>
+                <span class="card-pony-badge">${item.unit.toUpperCase()} Meaning</span>
+                <h4 style="color:var(--pinkie-deep); margin:4px 0;">${item.meaning}</h4>
+                <p style="font-size:0.84rem; margin-top:6px;"><strong>EN:</strong> "${item.en}"</p>
+                <p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;"><strong>ID:</strong> "${item.id}"</p>
+              </div>
+              <span style="font-size:0.75rem; font-weight:700; color:var(--twilight-deep);">Tap again to flip back ↺</span>
+            </div>
+          </div>
+        `;
+        card.querySelector('.speak-btn').onclick = function(e) {
+          e.stopPropagation();
+          speakWord(item.word);
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    function filterVocab(type, btn) {
+      document.querySelectorAll('.vocab-filter .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderVocab(type);
+    }
+
+    function speakWord(text) {
+      if ('speechSynthesis' in window) {
+        const cleanText = text.replace(/\(.*?\)/g, '').trim();
+        const utterance = new SpeechSynthesisUtterance(cleanText);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.92;
+        window.speechSynthesis.speak(utterance);
+      } else {
+        showToast('🔊 Pronunciation: ' + text);
+      }
+    }
+
+    const quizQuestions = [
+      {
+        unit: "Unit 1: Big decisions",
+        q: "1. Look at those dark clouds over Ponyville! It ______ soon.",
+        options: ["will rain", "is going to rain", "rains", "rained"],
+        answer: 1,
+        explanation: "We use 'be going to' for predictions based on visible present evidence (dark clouds)."
+      },
+      {
+        unit: "Unit 1: Big decisions",
+        q: "2. 'Oh no, I forgot my presentation notes!' — 'Don't worry, I ______ print a copy for you right now.'",
+        options: ["am going to", "will", "am printing", "used to"],
+        answer: 1,
+        explanation: "We use 'will' for spontaneous, on-the-spot offers and decisions."
+      },
+      {
+        unit: "Unit 1: Big decisions",
+        q: "3. Which phrase with 'up' means 'to start a new hobby or activity'?",
+        options: ["give up", "cheer up", "take up", "end up"],
+        answer: 2,
+        explanation: "'Take up' means to begin a new sport, hobby, or regular activity."
+      },
+      {
+        unit: "Unit 1: Big decisions",
+        q: "4. The royal train to Canterlot ______ at 7:30 AM every morning.",
+        options: ["leaves", "is going to leave", "will be leaving", "left"],
+        answer: 0,
+        explanation: "Present Simple is used for fixed timetables and schedules."
+      },
+      {
+        unit: "Unit 1: Big decisions",
+        q: "5. Which expression is appropriate when complaining politely to a relative?",
+        options: ["Give me that immediately!", "I'm sorry to bother you, but the music is a bit too loud.", "You never listen to anyone!", "Stop talking right now."],
+        answer: 1,
+        explanation: "'I'm sorry to bother you, but...' is a polite, constructive way to introduce a complaint."
+      },
+      {
+        unit: "Unit 2: A hard life",
+        q: "6. Applejack ______ apples in the orchard when a sudden storm began.",
+        options: ["picked", "was picking", "had picked", "uses to pick"],
+        answer: 1,
+        explanation: "Past Continuous ('was picking') describes an ongoing background action interrupted by a Past Simple event."
+      },
+      {
+        unit: "Unit 2: A hard life",
+        q: "7. By the time the rescue team arrived, the villagers ______ the damaged bridge.",
+        options: ["already repaired", "were already repairing", "had already repaired", "would repair"],
+        answer: 2,
+        explanation: "Past Perfect ('had already repaired') shows an action completed before another past moment."
+      },
+      {
+        unit: "Unit 2: A hard life",
+        q: "8. Which sentence is grammatically CORRECT for a past state?",
+        options: ["Sweet Apple Acres would be a very small farm.", "Sweet Apple Acres used to be a very small farm.", "Sweet Apple Acres didn't used to be small.", "Sweet Apple Acres was use to be small."],
+        answer: 1,
+        explanation: "Only 'used to' (not 'would') can describe past states like 'be', 'have', or 'live'."
+      },
+      {
+        unit: "Unit 2: A hard life",
+        q: "9. What does the descriptive verb 'flee' mean?",
+        options: ["To build a strong house", "To run away quickly from danger", "To celebrate a harvest", "To repair broken tools"],
+        answer: 1,
+        explanation: "'Flee' (past: fled) means to escape or run away from danger."
+      },
+      {
+        unit: "Unit 2: A hard life",
+        q: "10. A period of one hundred (100) years is called a ______.",
+        options: ["decade", "generation", "century", "nowadays"],
+        answer: 2,
+        explanation: "A decade is 10 years, while a century is 100 years."
+      }
+    ];
+
+    let answeredCount = 0;
+    let score = 0;
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+      answeredCount = 0;
+      score = 0;
+      updateQuizProgress();
+      document.getElementById('quiz-result-box').classList.remove('show');
+
+      quizQuestions.forEach((item, qIndex) => {
+        const card = document.createElement('div');
+        card.className = 'quiz-item';
+
+        const optionsHtml = item.options.map((opt, optIdx) => `
+          <button class="option-btn" onclick="checkAnswer(${qIndex}, ${optIdx}, this)">
+            ${String.fromCharCode(65 + optIdx)}. ${opt}
+          </button>
+        `).join('');
+
+        card.innerHTML = `
+          <span class="card-pony-badge" style="background:#f3e8ff;">${item.unit}</span>
+          <div class="quiz-q-title">${item.q}</div>
+          <div class="quiz-options" id="q-opts-${qIndex}">${optionsHtml}</div>
+          <div class="quiz-feedback" id="q-fb-${qIndex}"></div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function checkAnswer(qIndex, selectedIdx, btn) {
+      const item = quizQuestions[qIndex];
+      const optsContainer = document.getElementById(`q-opts-${qIndex}`);
+      const buttons = optsContainer.querySelectorAll('.option-btn');
+      const feedback = document.getElementById(`q-fb-${qIndex}`);
+
+      buttons.forEach(b => b.disabled = true);
+      answeredCount++;
+
+      if (selectedIdx === item.answer) {
+        btn.classList.add('correct');
+        score += 10;
+        feedback.style.background = '#d1fae5';
+        feedback.style.color = '#065f46';
+        feedback.innerHTML = `✨ <strong>Correct!</strong> ${item.explanation}`;
+        boostFriendship(5, '🌟 +10 Quiz Points! Magic of Friendship!');
+      } else {
+        btn.classList.add('wrong');
+        buttons[item.answer].classList.add('correct');
+        feedback.style.background = '#ffe4e6';
+        feedback.style.color = '#881337';
+        feedback.innerHTML = `💫 <strong>Not quite!</strong> The correct answer is <strong>${item.options[item.answer]}</strong>. ${item.explanation}`;
+      }
+
+      feedback.classList.add('show');
+      updateQuizProgress();
+
+      if (answeredCount === quizQuestions.length) {
+        showFinalResult();
+      }
+    }
+
+    function updateQuizProgress() {
+      document.getElementById('quiz-answered-count').textContent = answeredCount;
+      document.getElementById('quiz-score-live').textContent = score;
+      document.getElementById('quiz-bar-fill').style.width = (answeredCount * 10) + '%';
+    }
+
+    function showFinalResult() {
+      const box = document.getElementById('quiz-result-box');
+      const scoreText = document.getElementById('result-score-text');
+      const msg = document.getElementById('result-message');
+
+      scoreText.textContent = `Afifah Naila Hidayat's Final Score: ${score} / 100`;
+      if (score >= 80) {
+        msg.textContent = "Princess Celestia & Twilight Sparkle are proud of you! You mastered both Unit 1 and Unit 2!";
+      } else if (score >= 50) {
+        msg.textContent = "Great effort, Ponyville Scholar! Review the Grammar Spellbook and try again for 100!";
+      } else {
+        msg.textContent = "Keep practicing! Flip through the collectible vocabulary cards and challenge Twilight's quiz again!";
+      }
+      box.classList.add('show');
+      boostFriendship(25, '🏆 Elements of Harmony Activated!');
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function resetQuiz() {
+      renderQuiz();
+      document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    const sectionIds = ['home', 'unit1', 'unit2', 'grammar', 'vocabulary', 'quiz'];
+    let currentSectionIndex = 0;
+
+    function stepSection(dir) {
+      currentSectionIndex = Math.max(0, Math.min(sectionIds.length - 1, currentSectionIndex + dir));
+      const target = document.getElementById(sectionIds[currentSectionIndex]);
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    window.addEventListener('scroll', () => {
+      let current = 'home';
+      sectionIds.forEach((id, idx) => {
+        const el = document.getElementById(id);
+        if (el && window.scrollY >= el.offsetTop - 180) {
+          current = id;
+          currentSectionIndex = idx;
+        }
+      });
+
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    createFloatingSky();
+    renderVocab('all');
+    renderQuiz();
+  </script>
+</body>
+</html>
